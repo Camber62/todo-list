@@ -45,6 +45,10 @@
   border-top: 1px solid var(--hairline);
 }
 
+.doneList {
+  margin-top: 64px;
+}
+
 .empty {
   margin: 24px 0 0;
   color: var(--muted);

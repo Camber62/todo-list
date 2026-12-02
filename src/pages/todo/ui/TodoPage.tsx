@@ -39,7 +39,7 @@ export function TodoPage() {
             </ul>
           ) : null}
           {doneTasks.length > 0 ? (
-            <ul className={styles.list}>
+            <ul className={openTasks.length > 0 ? `${styles.list} ${styles.doneList}` : styles.list}>
                 {doneTasks.map((task, index) => (
                   <TaskRow
                     key={task.id}
