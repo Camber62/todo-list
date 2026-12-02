@@ -121,3 +121,31 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+.cancel,
+.confirm {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cancel {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.confirm {
+  border: 0;
+  background: var(--red);
+  color: #ffffff;
+}
+
+.cancel:focus-visible,
+.confirm:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
