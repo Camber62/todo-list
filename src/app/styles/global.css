@@ -1,20 +1,15 @@
 :root {
-  --bg: #e6eee7;
-  --sheet: #fffdf8;
-  --ink: #1c2420;
-  --muted: #667068;
-  --line: #e7e1d6;
-  --accent: #146c43;
-  --accent-dark: #0e5333;
-  --danger: #8d3a2f;
-  --danger-bg: #f8ece9;
-  --field: #fff;
-  --field-border: #ddd6c8;
-  --done: #8d867c;
-  --mark: #c9c1b3;
-  --radius: 22px;
-  --font: 'Outfit', 'Segoe UI', sans-serif;
-  --display: 'Fraunces', Georgia, serif;
+  --bg: #f6f6f4;
+  --ink: #2f3331;
+  --bar: #efe6dc;
+  --muted: #6a6a66;
+  --line: #c9c3ba;
+  --hairline: #d9d9d4;
+  --red: #e23d2b;
+  --done: #9a9a95;
+  --focus: #e23d2b;
+  --font: 'Familjen Grotesk', 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: light;
 }
 
@@ -29,10 +24,7 @@ body {
   min-height: 100vh;
   font-family: var(--font);
   color: var(--ink);
-  background:
-    radial-gradient(900px 420px at 0% -10%, #f7fff8 0%, transparent 55%),
-    radial-gradient(800px 380px at 100% 0%, #d5ebe0 0%, transparent 50%),
-    var(--bg);
+  background: var(--bg);
 }
 
 button,

@@ -30,6 +30,8 @@ export function writeTasks(tasks: readonly Task[]): void {
       id: task.id,
       title: task.title,
       done: task.done,
+      createdAt: task.createdAt,
+      completedAt: task.completedAt,
     }))
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload))
   } catch {
@@ -49,23 +51,40 @@ function readKey(key: string): Task[] | null {
       return []
     }
 
-    return parsed.filter(isTask)
+    return parsed.flatMap((item) => {
+      const task = toTask(item)
+      return task ? [task] : []
+    })
   } catch {
     return []
   }
 }
 
-function isTask(value: unknown): value is Task {
+function toTask(value: unknown): Task | null {
   if (typeof value !== 'object' || value === null) {
-    return false
+    return null
   }
 
   const task = value as Record<string, unknown>
-  return (
-    typeof task.id === 'string' &&
-    task.id !== '' &&
-    typeof task.title === 'string' &&
-    task.title.trim() !== '' &&
-    typeof task.done === 'boolean'
-  )
+  if (
+    typeof task.id !== 'string' ||
+    task.id === '' ||
+    typeof task.title !== 'string' ||
+    task.title.trim() === '' ||
+    typeof task.done !== 'boolean'
+  ) {
+    return null
+  }
+
+  return {
+    id: task.id,
+    title: task.title.trim(),
+    done: task.done,
+    createdAt: timeOrNull(task.createdAt),
+    completedAt: task.done ? timeOrNull(task.completedAt) : null,
+  }
+}
+
+function timeOrNull(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
 }

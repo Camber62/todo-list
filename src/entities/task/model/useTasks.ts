@@ -19,6 +19,8 @@ export function useTasks() {
       id: crypto.randomUUID(),
       title: trimmed,
       done: false,
+      createdAt: Date.now(),
+      completedAt: null,
     }
 
     setTasks((current) => [task, ...current])
@@ -26,7 +28,18 @@ export function useTasks() {
 
   const toggleTask = useCallback((id: string) => {
     setTasks((current) =>
-      current.map((task) => (task.id === id ? { ...task, done: !task.done } : task)),
+      current.map((task) => {
+        if (task.id !== id) {
+          return task
+        }
+
+        const done = !task.done
+        return {
+          ...task,
+          done,
+          completedAt: done ? Date.now() : null,
+        }
+      }),
     )
   }, [])
 
