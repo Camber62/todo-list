@@ -16,6 +16,14 @@
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('todo-list:theme')
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

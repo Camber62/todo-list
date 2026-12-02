@@ -13,6 +13,19 @@
   color-scheme: light;
 }
 
+:root[data-theme='dark'] {
+  --bg: #1c1917;
+  --ink: #f3efe8;
+  --bar: #2a2420;
+  --muted: #b3aaa0;
+  --line: #5c534c;
+  --hairline: #3a342f;
+  --red: #e23d2b;
+  --done: #8d857c;
+  --focus: #ef5a48;
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
